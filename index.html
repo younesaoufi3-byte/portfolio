@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aoufi Mohamed Younes | مطور واجهات أمامية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #38bdf8;
+            --primary-hover: #0284c7;
+            --accent: #22c55e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* الهيدر */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            direction: ltr;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-right: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 7rem 5% 3rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .profile-wrapper {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            display: inline-block;
+            direction: ltr;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #e2e8f0;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .quote-box {
+            background: rgba(30, 41, 59, 0.7);
+            border-right: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem auto 2rem;
+            max-width: 650px;
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            margin: 0.4rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            color: #fff;
+        }
+
+        .btn-whatsapp {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover {
+            background: #16a34a;
+        }
+
+        /* الأقسام العامة */
+        section {
+            padding: 5rem 5%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.1rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* المهارات */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.2rem;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: transform 0.25s, border-color 0.25s;
+            direction: ltr;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* المشاريع */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.8rem;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            margin-bottom: 0.7rem;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-tags span {
+            font-size: 0.85rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.7rem;
+            border-radius: 5px;
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        /* التواصل */
+        .contact-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--text-main);
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <a href="#" class="logo">Aoufi.Dev</a>
+        <nav>
+            <a href="#about">نبذة عني</a>
+            <a href="#skills">المهارات</a>
+            <a href="#projects">المشاريع</a>
+            <a href="#contact">تواصل معي</a>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="profile-wrapper">
+                <!-- ضع صورتك في نفس مجلد الملف وسمّها profile.jpg -->
+                <img src="1000006801.jpg" alt="Aoufi Mohamed Younes" class="profile-img">
+            </div>
+
+            <span class="badge">طالب سنة ثانية مهندس إعلام آلي</span>
+            <h1>مرحباً، أنا <span>Aoufi Mohamed Younes</span></h1>
+            <div class="subtitle">مطور واجهات أمامية (Front-End Developer)</div>
+
+            <div class="quote-box">
+                "كل سطر برمجي نكتبه اليوم هو خطوة نحو بناء مستقبل رقمي أذكى — الشغف بالتعلم المستمر هو سر الإبداع
+                والتميز."
+            </div>
+
+            <div>
+                <a href="#projects" class="btn btn-primary">استكشف مشاريعي</a>
+                <a href="https://wa.me/213777541143" target="_blank" class="btn btn-whatsapp">تواصل عبر واتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- المهارات -->
+    <section id="skills">
+        <h2 class="section-title">اللغات والمهارات التقنية</h2>
+        <div class="skills-grid">
+            <div class="skill-card">HTML</div>
+            <div class="skill-card">CSS</div>
+            <div class="skill-card">Python</div>
+            <div class="skill-card">C</div>
+            <div class="skill-card">Java</div>
+            <div class="skill-card">PHP</div>
+        </div>
+    </section>
+
+    <!-- المشاريع -->
+    <section id="projects">
+        <h2 class="section-title">مشاريعي وأعمالي</h2>
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div>
+                    <h3>تطبيق سطح مكتب لإدارة الصيدلية</h3>
+                    <p>نظام متكامل لإدارة المنتجات والأدوية والمخزون مع واجهة رسومية سهلة الاستخدام وحفظ البيانات.</p>
+                </div>
+                <div class="project-tags">
+                    <span>Java</span>
+                    <span>Swing</span>
+                    <span>OOP</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>مواقع وصفحات ويب متجاوبة</h3>
+                    <p>تصميم وتطوير واجهات مواقع عصرية سريعة الاستجابة ومتوافقة مع جميع أحجام الشاشات.</p>
+                </div>
+                <div class="project-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>PHP</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>خوارزميات وهياكل بيانات</h3>
+                    <p>تطبيقات برمجية لحل المشكلات المعقدة وإدارة الذاكرة وهياكل البيانات بكفاءة عالية.</p>
+                </div>
+                <div class="project-tags">
+                    <span>C</span>
+                    <span>Python</span>
+                    <span>Algorithms</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- التواصل -->
+    <section id="contact">
+        <h2 class="section-title">تواصل معي</h2>
+        <div class="contact-box">
+            <p>يسعدني تواصلك معي لمناقشة الأفكار البرمجية، التعاون في المشاريع، أو فرص التدريب والعمل:</p>
+            <div class="social-links">
+                <a href="mailto:younesaoufi3@gmail.com">📧 younesaoufi3@gmail.com</a>
+                <a href="https://wa.me/213777541143" target="_blank">💬 واتساب: 43 11 54 777 213+</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 | Aoufi Mohamed Younes
+    </footer>
+
+</body>
+
+</html>
